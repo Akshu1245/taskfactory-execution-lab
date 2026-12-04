@@ -1,0 +1,22 @@
+# Starting repository (Innodata Track 1). One of: pallets/click, colinhacks/zod, open-source-parsers/jsoncpp.
+name = "click"
+url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"   # tag 8.5.1, latest release; full suite green
+license = "BSD-3-Clause"
+language = "python"
+src_glob = "src/click/*.py"
+src_dir = "src/click"
+test_dir = "tests"
+upstream_ref = "origin/main"   # novelty check: a feature's public names must not exist here either
+
+# Feature categories. One accepted task per category => tasks differ in behaviour, rules or interactions.
+categories = [
+  "parameter-type: a new ParamType with its own conversion and error rules",
+  "option-rules: a new rule on how options/arguments are validated, combined or defaulted",
+  "help-output: a change to how help, usage or error text is formatted",
+  "command-structure: a new interaction between groups, commands, aliases or invocation",
+  "shell-completion: new completion behaviour for commands, options or values",
+  "env-config: new resolution of values from environment variables or defaults",
+  "terminal-ui: new behaviour in prompt, confirm, echo, style or progress bars",
+  "testing-utils: a new capability of click.testing.CliRunner or its Result",
+]

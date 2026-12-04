@@ -1,0 +1,16 @@
+.venv-test/
+.venv-harbor/
+.run/
+.run-smoke/
+.run-smoke2/
+.testlogs/
+out/
+*.key
+__pycache__/
+.cheat/
+.run-workspace*/
+.run-challenger/
+.pytest_cache/
+tfseal/target/
+*.pyc
+live-workspace/node_modules/

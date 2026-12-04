@@ -1,0 +1,9 @@
+{
+  "name": "taskfactory",
+  "version": "0.11.1",
+  "description": "Coding Task Factory for Innodata Track 1: generates new-feature tasks on pallets/click as Harbor 0.25 packages, validated by executed tests (G1-G7) and official nop/oracle runs. Drives Claude Code, Codex, Antigravity, Qwen, OpenCode, Copilot, Cursor and Aider through their official CLIs (configured; verify with `providers --probe`).",
+  "author": {
+    "name": "K S Akshay"
+  },
+  "license": "MIT"
+}

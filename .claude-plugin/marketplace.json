@@ -1,0 +1,5 @@
+{
+  "name": "rashi-local",
+  "owner": { "name": "K S Akshay" },
+  "plugins": [ { "name": "taskfactory", "source": "./", "description": "Coding Task Factory (Innodata Track 1)" } ]
+}

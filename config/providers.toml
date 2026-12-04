@@ -1,0 +1,74 @@
+# Agent CLIs the factory can drive. Each is the vendor's OFFICIAL CLI, signed in with YOUR plan,
+# or an API key read from the environment. The factory never reads, copies or forwards login tokens.
+#
+# vendor = the company whose MODEL runs (not the app). Cross-vendor rule: the model that implements
+# a task never writes its tests or judges it. If you point Antigravity, Copilot, Cursor, OpenCode or
+# Aider at a Claude or GPT model, set vendor to "anthropic" / "openai" accordingly.
+# status: docs = flags taken from the vendor's current docs; verify = run `<cli> --help` once.
+# Exit codes are never trusted as success: every result is judged by executed tests.
+
+[claude]            # Claude Code on a Claude plan. Verified 2026-12-01 with Claude Code 2.1.333:
+vendor = "anthropic" # --model opus resolves to claude-opus-5-5 (strongest coding model on account).
+kind = "agent_cli"
+cmd = ["claude", "-p", "{prompt}", "--model", "opus", "--permission-mode", "acceptEdits", "--allowedTools", "Bash,Read,Edit,Write,Glob,Grep"]
+max_calls_per_run = 100
+
+[codex]             # Codex CLI, "Sign in with ChatGPT". status: docs (--full-auto was removed; codex-cli 0.169.0
+vendor = "openai"   # rejects it, per the Windows test report; --sandbox workspace-write is the documented replacement)
+kind = "agent_cli"
+# -m: the user's default model was refused on a ChatGPT account ("not supported when using Codex
+# with a ChatGPT account"). gpt-6-luna = first listed slug of `codex debug models`; answered READY
+# with codex-cli 0.169.0 on 2026-12-01 (Windows 11 native).
+cmd = ["codex", "exec", "-m", "gpt-6-luna", "--sandbox", "workspace-write", "--skip-git-repo-check", "{prompt}"]
+max_calls_per_run = 60
+
+[agy]               # Google Antigravity CLI. Verified 2026-12-01 with agy 1.5.21:
+vendor = "google"   # pinned to gemini-4-hydrogen-high (Gemini) for G6/G7 test quality; use medium if high times out.
+kind = "agent_cli"
+cmd = ["agy", "-p", "{prompt}", "--model", "gemini-4-hydrogen-high", "--dangerously-skip-permissions", "--print-timeout", "25m"]
+timeout_sec = 1560  # known headless hang reports: the router kills the whole process group
+max_calls_per_run = 100
+
+[grok]              # Grok Build on SuperGrok / X Premium+. status: verify
+vendor = "xai"
+kind = "agent_cli"
+cmd = ["grok", "--no-auto-update", "-p", "{prompt}", "--permission-mode", "acceptEdits"]
+max_calls_per_run = 40
+
+[qwen]              # Qwen Code. status: docs (-p headless, --yolo auto-approve)
+vendor = "alibaba"
+kind = "agent_cli"
+cmd = ["qwen", "-p", "{prompt}", "--yolo"]
+max_calls_per_run = 40
+
+[opencode]          # OpenCode (MIT). status: docs for `run`; set vendor to the model you configured
+vendor = "opencode-default"
+kind = "agent_cli"
+cmd = ["opencode", "run", "{prompt}"]
+max_calls_per_run = 40
+
+[copilot]           # GitHub Copilot CLI. status: verify (-p programmatic, --allow-all-tools)
+vendor = "github-copilot"
+kind = "agent_cli"
+cmd = ["copilot", "-p", "{prompt}", "--allow-all-tools"]
+max_calls_per_run = 40
+
+[cursor]            # Cursor Agent CLI. status: verify (--print, --force)
+vendor = "cursor"
+kind = "agent_cli"
+cmd = ["cursor-agent", "--print", "--force", "{prompt}"]
+max_calls_per_run = 40
+
+[aider]             # Aider with any model (API key or local Ollama). status: docs
+vendor = "aider-default"
+kind = "agent_cli"
+cmd = ["aider", "--yes-always", "--no-auto-commits", "--message", "{prompt}"]
+max_calls_per_run = 40
+
+[openrouter]        # Text-only fallback (ideation / judging only). Needs OPENROUTER_API_KEY.
+vendor = "openrouter"
+kind = "chat_api"
+url = "https://openrouter.ai/api/v1/chat/completions"
+model = "deepseek/deepseek-chat-v3-0324:free"   # status: verify, pick any current :free model
+env_key = "OPENROUTER_API_KEY"
+max_calls_per_run = 100
